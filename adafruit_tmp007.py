@@ -144,6 +144,8 @@ class TMP007:
         calculation of temperature values.
         """
         raw = self._read_u16(_TMP007_TAMB)
+        if raw > 32767:
+            raw -= 65536
         return raw >> 2
 
     @property
@@ -158,6 +160,8 @@ class TMP007:
         raw = self._read_u16(_TMP007_TOBJ)
         if raw & 1:
             return -9999.0
+        if raw > 32767:
+            raw -= 65536
         raw >>= 2
         return raw * 0.03125
 
